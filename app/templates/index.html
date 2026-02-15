@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI Tinder - 滑動測驗</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💕 MBTI Tinder</h1>
+            <p>滑動找出你的 MBTI 類型</p>
+        </header>
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <div class="card start-card">
+                <h2>準備好了嗎？</h2>
+                <p>用 Tinder 的方式<br>找出你的 MBTI 性格！</p>
+                <div class="hints">
+                    <span>👈 左滑選左邊</span>
+                    <span>右滑選右邊 👉</span>
+                </div>
+                <button id="start-btn" class="btn-primary">開始測驗</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="progress">
+                <span id="current">1</span> / <span id="total">10</span>
+            </div>
+            
+            <!-- 左右選項指示區 -->
+            <div class="choice-indicators">
+                <div class="choice-indicator left" id="left-indicator">
+                    <div class="choice-arrow">←</div>
+                    <div class="choice-label">A</div>
+                </div>
+                <div class="choice-indicator right" id="right-indicator">
+                    <div class="choice-label">B</div>
+                    <div class="choice-arrow">→</div>
+                </div>
+            </div>
+
+            <div class="card-container">
+                <!-- 背景選項卡片 -->
+                <div class="option-cards">
+                    <div class="option-card left-option" id="left-option-bg">
+                        <div class="option-content">
+                            <div class="option-badge">A</div>
+                            <div class="option-text" id="option-a-text-bg">選項 A</div>
+                        </div>
+                    </div>
+                    <div class="option-card right-option" id="right-option-bg">
+                        <div class="option-content">
+                            <div class="option-badge">B</div>
+                            <div class="option-text" id="option-b-text-bg">選項 B</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 主問題卡片 -->
+                <div class="card question-card" id="question-card">
+                    <div class="question-text" id="question-text">問題載入中...</div>
+                    <div class="swipe-hint-text">
+                        <span>← 左滑或右滑 →</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部選項預覽 -->
+            <div class="options-preview">
+                <div class="option-preview left-preview">
+                    <span class="preview-label">A</span>
+                    <span class="preview-text" id="option-a-text">選項 A</span>
+                </div>
+                <div class="option-preview right-preview">
+                    <span class="preview-text" id="option-b-text">選項 B</span>
+                    <span class="preview-label">B</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen hidden">
+            <div class="card result-card">
+                <h2>你的 MBTI 是</h2>
+                <div class="mbti-type" id="mbti-result">---</div>
+                <div class="mbti-name" id="mbti-name">載入中...</div>
+                <p class="mbti-desc" id="mbti-desc"></p>
+                <a id="mbti-link" href="#" target="_blank" class="btn-link">查看完整分析 →</a>
+                <button id="restart-btn" class="btn-secondary">重新測驗</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+            questions: [],
+            currentIndex: 0,
+            answers: [],
+            isDragging: false,
+            startX: 0,
+            card: null,
+            leftIndicator: null,
+            rightIndicator: null,
+            leftOptionBg: null,
+            rightOptionBg: null
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Fetch questions
+            const response = await fetch('/api/questions');
+            state.questions = await response.json();
+            document.getElementById('total').textContent = state.questions.length;
+
+            // Setup elements
+            state.card = document.getElementById('question-card');
+            state.leftIndicator = document.getElementById('left-indicator');
+            state.rightIndicator = document.getElementById('right-indicator');
+            state.leftOptionBg = document.getElementById('left-option-bg');
+            state.rightOptionBg = document.getElementById('right-option-bg');
+
+            // Event listeners
+            document.getElementById('start-btn').addEventListener('click', startQuiz);
+            document.getElementById('restart-btn').addEventListener('click', restartQuiz);
+
+            // Touch/Mouse events for swiping
+            state.card.addEventListener('mousedown', handleStart);
+            state.card.addEventListener('touchstart', handleStart);
+            document.addEventListener('mousemove', handleMove);
+            document.addEventListener('touchmove', handleMove);
+            document.addEventListener('mouseup', handleEnd);
+            document.addEventListener('touchend', handleEnd);
+        });
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = state.questions[state.currentIndex];
+            document.getElementById('question-text').textContent = q.question;
+            
+            // 更新所有選項文字
+            document.getElementById('option-a-text').textContent = q.option_a;
+            document.getElementById('option-b-text').textContent = q.option_b;
+            document.getElementById('option-a-text-bg').textContent = q.option_a;
+            document.getElementById('option-b-text-bg').textContent = q.option_b;
+            
+            document.getElementById('current').textContent = state.currentIndex + 1;
+            resetCard();
+        }
+
+        function handleStart(e) {
+            state.isDragging = true;
+            state.startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+            state.card.style.transition = 'none';
+        }
+
+        function handleMove(e) {
+            if (!state.isDragging) return;
+            const x = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+            const diff = x - state.startX;
+            
+            // 卡片移動和旋轉
+            const rotation = diff * 0.05;
+            state.card.style.transform = `translateX(${diff}px) rotate(${rotation}deg)`;
+
+            // 視覺反饋：指示器和背景選項的透明度
+            const opacity = Math.min(Math.abs(diff) / 100, 1);
+            
+            if (diff > 0) {
+                // 右滑 - 選擇 B
+                state.rightIndicator.style.opacity = opacity;
+                state.leftIndicator.style.opacity = 0;
+                state.rightOptionBg.style.opacity = opacity * 0.3;
+                state.leftOptionBg.style.opacity = 0;
+                state.card.style.borderColor = `rgba(255, 152, 0, ${opacity})`;
+            } else {
+                // 左滑 - 選擇 A
+                state.leftIndicator.style.opacity = opacity;
+                state.rightIndicator.style.opacity = 0;
+                state.leftOptionBg.style.opacity = opacity * 0.3;
+                state.rightOptionBg.style.opacity = 0;
+                state.card.style.borderColor = `rgba(76, 175, 80, ${opacity})`;
+            }
+        }
+
+        function handleEnd(e) {
+            if (!state.isDragging) return;
+            state.isDragging = false;
+
+            const x = e.type === 'touchend' ? e.changedTouches[0].clientX : e.clientX;
+            const diff = x - state.startX;
+            const threshold = 80;
+
+            if (Math.abs(diff) > threshold) {
+                const choice = diff > 0 ? 'b' : 'a';
+                swipeCard(diff > 0 ? 'right' : 'left', choice);
+            } else {
+                resetCard();
+            }
+        }
+
+        function swipeCard(direction, choice) {
+            const targetX = direction === 'right' ? 500 : -500;
+            state.card.style.transition = 'all 0.3s ease';
+            state.card.style.transform = `translateX(${targetX}px) rotate(${direction === 'right' ? 30 : -30}deg)`;
+            state.card.style.opacity = '0';
+
+            // 背景選項動畫
+            if (direction === 'right') {
+                state.rightOptionBg.style.transition = 'all 0.3s ease';
+                state.rightOptionBg.style.opacity = '0.5';
+                state.rightOptionBg.style.transform = 'scale(1.05)';
+            } else {
+                state.leftOptionBg.style.transition = 'all 0.3s ease';
+                state.leftOptionBg.style.opacity = '0.5';
+                state.leftOptionBg.style.transform = 'scale(1.05)';
+            }
+
+            // Save answer
+            state.answers.push({
+                question_id: state.questions[state.currentIndex].id,
+                choice: choice
+            });
+
+            setTimeout(() => {
+                state.currentIndex++;
+                if (state.currentIndex < state.questions.length) {
+                    showQuestion();
+                } else {
+                    showResult();
+                }
+            }, 300);
+        }
+
+        function resetCard() {
+            state.card.style.transition = 'all 0.3s ease';
+            state.card.style.transform = 'translateX(0) rotate(0)';
+            state.card.style.opacity = '1';
+            state.card.style.borderColor = 'transparent';
+            
+            state.leftIndicator.style.opacity = 0;
+            state.rightIndicator.style.opacity = 0;
+            state.leftOptionBg.style.opacity = 0;
+            state.rightOptionBg.style.opacity = 0;
+            state.leftOptionBg.style.transform = 'scale(1)';
+            state.rightOptionBg.style.transform = 'scale(1)';
+        }
+
+        async function showResult() {
+            const response = await fetch('/api/calculate', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(state.answers)
+            });
+            const result = await response.json();
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            document.getElementById('mbti-result').textContent = result.mbti;
+            document.getElementById('mbti-name').textContent = result.name;
+            document.getElementById('mbti-desc').textContent = result.description;
+            document.getElementById('mbti-link').href = result.link;
+        }
+
+        function restartQuiz() {
+            state.currentIndex = 0;
+            state.answers = [];
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

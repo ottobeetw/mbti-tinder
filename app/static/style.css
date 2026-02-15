@@ -1,0 +1,502 @@
+/* MBTI Tinder - 溫暖奶油色系 */
+:root {
+    --bg: #faf8f5;
+    --card-bg: #ffffff;
+    --primary: #ca8a04;
+    --primary-light: #f0d78c;
+    --text: #292524;
+    --text-light: #6b6560;
+    --border: #e8e4df;
+    --shadow: rgba(41, 37, 36, 0.1);
+    --gradient-a: #e8f5e9;
+    --gradient-b: #fff3e0;
+    --green: #4caf50;
+    --orange: #ff9800;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 30px 0;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+header p {
+    color: var(--text-light);
+    font-size: 1rem;
+}
+
+.screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen.hidden {
+    display: none;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 40px 30px;
+    width: 100%;
+    box-shadow: 0 8px 32px var(--shadow);
+    text-align: center;
+}
+
+.start-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    color: var(--primary);
+}
+
+.start-card p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: var(--text-light);
+}
+
+.hints {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: #b07a03;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(202, 138, 4, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-light);
+    border: 2px solid var(--border);
+    padding: 12px 32px;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-link {
+    display: inline-block;
+    margin: 20px 0;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.btn-link:hover {
+    text-decoration: underline;
+}
+
+/* Quiz Screen */
+.progress {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+.progress span {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* 左右選項指示器 */
+.choice-indicators {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 0 20px;
+}
+
+.choice-indicator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.choice-indicator.left {
+    color: var(--green);
+}
+
+.choice-indicator.right {
+    color: var(--orange);
+}
+
+.choice-arrow {
+    font-size: 2rem;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.choice-indicator.left .choice-arrow {
+    animation: slideLeft 1.5s ease-in-out infinite;
+}
+
+.choice-indicator.right .choice-arrow {
+    animation: slideRight 1.5s ease-in-out infinite;
+}
+
+.choice-label {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    font-weight: 700;
+}
+
+.choice-indicator.left .choice-label {
+    background: var(--green);
+}
+
+.choice-indicator.right .choice-label {
+    background: var(--orange);
+}
+
+/* 卡片容器 */
+.card-container {
+    width: 100%;
+    height: 420px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+/* 背景選項卡片 */
+.option-cards {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.option-card {
+    flex: 1;
+    border-radius: 24px;
+    padding: 30px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+    border: 3px solid;
+}
+
+.option-card.left-option {
+    background: var(--gradient-a);
+    border-color: var(--green);
+}
+
+.option-card.right-option {
+    background: var(--gradient-b);
+    border-color: var(--orange);
+}
+
+.option-content {
+    text-align: center;
+}
+
+.option-badge {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: white;
+    margin: 0 auto 20px;
+}
+
+.left-option .option-badge {
+    background: var(--green);
+}
+
+.right-option .option-badge {
+    background: var(--orange);
+}
+
+.option-card .option-text {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* 主問題卡片 */
+.question-card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 3px solid transparent;
+    transition: border-color 0.3s ease;
+}
+
+.question-card:active {
+    cursor: grabbing;
+}
+
+.question-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.swipe-hint-text {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-top: 20px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+/* 底部選項預覽 */
+.options-preview {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 0 10px;
+}
+
+.option-preview {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.left-preview {
+    background: var(--gradient-a);
+    border: 2px solid var(--green);
+}
+
+.right-preview {
+    background: var(--gradient-b);
+    border: 2px solid var(--orange);
+    justify-content: flex-end;
+}
+
+.preview-label {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.left-preview .preview-label {
+    background: var(--green);
+}
+
+.right-preview .preview-label {
+    background: var(--orange);
+}
+
+.preview-text {
+    font-weight: 500;
+    color: var(--text);
+}
+
+.left-preview .preview-text {
+    text-align: left;
+}
+
+.right-preview .preview-text {
+    text-align: right;
+}
+
+/* Result Screen */
+.result-card h2 {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 16px;
+}
+
+.mbti-type {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+    letter-spacing: 4px;
+}
+
+.mbti-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.mbti-desc {
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes slideLeft {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-10px); }
+}
+
+@keyframes slideRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.card {
+    animation: fadeIn 0.5s ease;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        padding: 16px;
+    }
+
+    .card {
+        padding: 30px 20px;
+    }
+
+    .question-text {
+        font-size: 1.3rem;
+    }
+
+    .mbti-type {
+        font-size: 3rem;
+    }
+
+    .choice-indicator {
+        font-size: 1.2rem;
+    }
+
+    .choice-label {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .option-badge {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+
+    .option-card .option-text {
+        font-size: 0.9rem;
+    }
+
+    .options-preview {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .preview-text {
+        font-size: 0.85rem;
+    }
+}
+
+/* 平板和大螢幕優化 */
+@media (min-width: 481px) {
+    .card-container {
+        height: 450px;
+    }
+
+    .question-text {
+        font-size: 1.6rem;
+    }
+}
