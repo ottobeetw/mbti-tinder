@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的 MBTI 人格是 ESFJ - 關懷連結者</title>
+    
+    <meta property="og:title" content="我的 MBTI 人格是 ESFJ - 關懷連結者">
+    <meta property="og:description" content="你是家族的情感中心。熱心照顧每個人，維繫親戚間的關係。你的熱情和關懷讓每個人都感到被愛。">
+    <meta property="og:image" content="https://mbti-cny-quiz.vercel.app/images/esfj-share.png">
+    <meta property="og:url" content="https://mbti-cny-quiz.vercel.app/result/ESFJ.html">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://font.emtech.cc/css/NotoSansTC">
+    <link rel="stylesheet" href="https://font.emtech.cc/css/jfOpenHuninn">
+    
+    <style>
+        body { 
+            font-family: 'Noto Sans TC', sans-serif; 
+            background-color: #faf8f5; 
+            color: #292524; 
+        }
+        h1, h2, h3 { 
+            font-family: 'jf open 粉圓', 'Noto Sans TC', sans-serif; 
+        }
+        .btn-primary { 
+            background-color: #ca8a04; 
+            color: #faf8f5; 
+        }
+        .btn-primary:hover { 
+            background-color: #a16207; 
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+    <div class="max-w-3xl mx-auto text-center">
+        <h1 class="text-3xl font-bold mb-2">你的人格是...</h1>
+        <h2 class="text-5xl font-bold mb-6" style="color: #ca8a04;">ESFJ</h2>
+        
+        <div class="bg-white rounded-lg p-8 shadow-sm border border-gray-200 mb-6">
+            <img src="/images/esfj-share.png" alt="ESFJ" class="mx-auto mb-6 max-w-md w-full rounded-lg">
+            <h3 class="text-2xl font-bold mb-6">關懷連結者</h3>
+            <p class="text-lg leading-relaxed text-left">你是家族的情感中心。熱心照顧每個人，維繫親戚間的關係。你的熱情和關懷讓每個人都感到被愛。</p>
+        </div>
+
+        <div class="flex flex-col gap-4">
+            <button onclick="share()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg text-lg font-bold">
+                📤 分享結果
+            </button>
+            <a href="/" class="btn-primary px-8 py-3 rounded-lg text-lg font-bold inline-block">
+                重新測驗
+            </a>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="mt-16 pt-8 pb-12 border-t border-gray-300 text-sm text-gray-600">
+            <div class="max-w-3xl mx-auto px-4">
+                <p class="mb-4 text-base font-bold" style="color: #ca8a04;">⚠️ 免責聲明</p>
+                <p class="mb-4">
+                    本測驗為<strong>娛樂性質</strong>，結果僅供參考。<br>
+                    MBTI 人格測驗需要經過<strong>專業培訓的施測者</strong>及標準化量表才能獲得準確結果。<br>
+                    如需專業人格分析，請尋求合格心理諮詢師協助。
+                </p>
+                <p class="text-xs opacity-75">
+                    本工具使用 Alpine.js + TailwindCSS 構建 | 設計風格參考 
+                    <a href="https://retrolyze.3mi.tw/" target="_blank" class="underline hover:text-amber-600">Retrolyze</a>
+                </p>
+                <p class="text-xs opacity-75 mt-2">
+                    © 2026 MBTI 過年人格測驗 | 僅供娛樂 | 非官方 MBTI 認證工具
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function share() {
+            const shareData = {
+                title: '我的 MBTI 人格是 ESFJ - 關懷連結者',
+                text: '我的 MBTI 人格是 ESFJ - 關懷連結者！你也來測測看～',
+                url: window.location.href
+            };
+            if (navigator.share) {
+                navigator.share(shareData).catch(err => console.log('分享失敗:', err));
+            } else {
+                navigator.clipboard.writeText(window.location.href).then(() => alert('連結已複製！'));
+            }
+        }
+    </script>
+</body>
+</html>
