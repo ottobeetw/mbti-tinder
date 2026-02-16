@@ -832,7 +832,7 @@
                 },
 
                 share() {
-                    const shareUrl = `${window.location.origin}/result/${this.result.type}.html`;
+                    const shareUrl = `${window.location.origin}/result/${this.result.type}`;
                     const shareData = {
                         title: `我的 MBTI 人格是 ${this.result.type} - ${this.result.title}`,
                         text: `我的 MBTI 人格是 ${this.result.type} - ${this.result.title}！你也來測測看～`,
@@ -854,7 +854,7 @@
                 updateMetaTags() {
                     if (!this.result) return;
                     
-                    const shareUrl = `${window.location.origin}/result/${this.result.type}.html`;
+                    const shareUrl = `${window.location.origin}/result/${this.result.type}`;
                     const imageUrl = `${window.location.origin}${this.result.image}`;
                     const title = `我的 MBTI 人格是 ${this.result.type} - ${this.result.title}`;
                     const description = this.result.description;

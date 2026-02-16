@@ -95,7 +95,7 @@ function generateHTML(type, data) {
     <meta property="og:title" content="我的 MBTI 人格是 ${type} - ${data.title}">
     <meta property="og:description" content="${data.description}">
     <meta property="og:image" content="https://mbti-cny-quiz.vercel.app/images/${type.toLowerCase()}-share.png">
-    <meta property="og:url" content="https://mbti-cny-quiz.vercel.app/result/${type}.html">
+    <meta property="og:url" content="https://mbti-cny-quiz.vercel.app/result/${type}">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     
