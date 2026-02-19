@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="page-title">過年拜訪人格測驗 | CNY Visit MBTI Quiz</title>
+    <title id="page-title">MBTI 人格測驗 - 過年版 | CNY MBTI Quiz</title>
     
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="過年拜訪人格測驗 | MBTI Quiz" id="og-title">
-    <meta property="og:description" content="測測你的過年人格！16 種 MBTI 類型，你是哪一種？" id="og-description">
-    <meta property="og:image" content="https://mbti-cny-quiz.vercel.app/images/intj-share.png" id="og-image">
-    <meta property="og:url" content="https://mbti-cny-quiz.vercel.app" id="og-url">
+    <meta property="og:title" content="MBTI 人格測驗 - 過年版" id="og-title">
+    <meta property="og:description" content="測測你的過年人格！16 個情境問題，發現你是 16 種 MBTI 類型中的哪一種" id="og-description">
+    <meta property="og:image" content="https://mbti.3mi.tw/images/all-types-hero.png" id="og-image">
+    <meta property="og:url" content="https://mbti.3mi.tw" id="og-url">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     
@@ -19,18 +19,39 @@
     <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     
+    <!-- Amplitude Analytics -->
+    <script src="https://cdn.amplitude.com/libs/analytics-browser-2.11.3-min.js.gz"></script>
+    <script>
+        // Initialize Amplitude Analytics (client-side only)
+        if (typeof window !== 'undefined') {
+            window.amplitude.init('fc8073198febb9e954e8972acf70ee85', {
+                autocapture: {
+                    attribution: true,
+                    fileDownloads: true,
+                    formInteractions: true,
+                    pageViews: true,
+                    sessions: true,
+                    elementInteractions: true
+                }
+            });
+        }
+    </script>
+    
     <!-- Fonts -->
     <link rel="stylesheet" href="https://font.emtech.cc/css/NotoSansTC">
     <link rel="stylesheet" href="https://font.emtech.cc/css/jfOpenHuninn">
     
+    <!-- Remix Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+    
     <style>
         body {
-            font-family: 'Noto Sans TC', sans-serif;
+            font-family: "NotoSansTC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
             background-color: #faf8f5;
             color: #292524;
         }
         h1, h2, h3, h4, h5, h6 {
-            font-family: 'jf open 粉圓', 'Noto Sans TC', sans-serif;
+            font-family: "jfOpenHuninn", "NotoSansTC", "Microsoft JhengHei", system-ui, sans-serif;
         }
         .btn-primary {
             background-color: #ca8a04;
@@ -251,22 +272,27 @@
                 <!-- Subtitle with golden highlight -->
                 <div class="mb-6">
                     <p class="text-2xl md:text-3xl font-bold mb-2" style="color: #ca8a04;">
-                        過年拜訪特別版 ✨
+                        過年版 ✨
                     </p>
                     <p class="text-sm md:text-base text-gray-500">
-                        CNY Visit Personality Quiz
+                        CNY Personality Quiz
                     </p>
                 </div>
                 
                 <!-- Description -->
                 <div class="mb-8 text-gray-600">
                     <p class="text-lg md:text-xl mb-3 leading-relaxed">
-                        過年到親戚家拜訪，你會是什麼樣的人？
+                        過年期間，你會是什麼樣的人？
                     </p>
                     <p class="text-base md:text-lg">
                         透過 <span class="font-bold" style="color: #ca8a04;">16 個情境問題</span>，<br>
-                        發現屬於你的 <span class="font-bold" style="color: #dc2626;">16 種過年人格</span>！
+                        發現你是 <span class="font-bold" style="color: #dc2626;">16 種 MBTI 類型</span>中的哪一種！
                     </p>
+                </div>
+
+                <!-- Hero Image: 16 角色合照 -->
+                <div class="mb-8">
+                    <img src="/images/all-types-hero.png" alt="16 種過年人格" class="mx-auto rounded-2xl shadow-lg w-full max-w-2xl">
                 </div>
                 
                 <!-- CTA text -->
@@ -276,8 +302,8 @@
                 
                 <!-- Start Button -->
                 <button @click="startQuiz()" 
-                        class="start-btn btn-primary px-10 py-4 rounded-2xl text-xl md:text-2xl font-bold shadow-lg">
-                    🎉 開始測驗
+                        class="start-btn btn-primary px-10 py-4 rounded-2xl text-xl md:text-2xl font-bold shadow-lg flex items-center gap-2 mx-auto">
+                    <i class="ri-play-circle-line"></i> 開始測驗
                 </button>
                 
                 <!-- Bottom hint -->
@@ -357,7 +383,7 @@
                     <button @click="swipeLeft()" 
                             class="action-btn left"
                             :disabled="animating">
-                        ←
+                        <i class="ri-arrow-left-line"></i>
                     </button>
                     <div class="option-label text-red-600">選擇左邊</div>
                 </div>
@@ -366,7 +392,7 @@
                     <button @click="swipeRight()" 
                             class="action-btn right"
                             :disabled="animating">
-                        →
+                        <i class="ri-arrow-right-line"></i>
                     </button>
                     <div class="option-label text-green-600">選擇右邊</div>
                 </div>
@@ -376,10 +402,26 @@
             <div class="text-center">
                 <button @click="prevQuestion()" 
                         x-show="currentQuestion > 0 && !animating"
-                        class="px-6 py-2 rounded-lg border-2 text-sm" 
+                        class="px-6 py-2 rounded-lg border-2 text-sm flex items-center gap-2 mx-auto" 
                         style="border-color: #ca8a04; color: #ca8a04;">
-                    ← 返回上一題
+                    <i class="ri-arrow-left-s-line"></i> 返回上一題
                 </button>
+            </div>
+
+            <!-- 操作說明 Overlay（只在第一題顯示） -->
+            <div x-show="currentQuestion === 0 && showTutorial" 
+                 x-transition
+                 class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 px-4"
+                 @click="closeTutorial()">
+                <div class="bg-white/95 rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl" @click.stop>
+                    <p class="text-lg font-bold mb-4 text-center" style="color: #ca8a04;">📱 操作方式</p>
+                    <img src="/images/swipe-tutorial.png" alt="滑動操作說明" class="mx-auto rounded-xl shadow-lg w-full mb-4">
+                    <p class="text-sm text-gray-600 mb-6 text-center">向左或向右滑動卡片，或點擊下方按鈕來選擇答案</p>
+                    <button @click="closeTutorial()" 
+                            class="w-full btn-primary py-3 rounded-xl text-lg font-bold flex items-center justify-center gap-2">
+                        <i class="ri-checkbox-circle-line"></i> 知道了！開始測驗
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -401,11 +443,11 @@
             </div>
 
             <div class="flex flex-col gap-4">
-                <button @click="share()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg text-lg font-bold">
-                    📤 分享結果
+                <button @click="share()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg text-lg font-bold flex items-center justify-center gap-2">
+                    <i class="ri-share-line"></i> 分享結果
                 </button>
-                <button @click="restart()" class="btn-primary px-8 py-3 rounded-lg text-lg font-bold">
-                    重新測驗
+                <button @click="restart()" class="btn-primary px-8 py-3 rounded-lg text-lg font-bold flex items-center justify-center gap-2">
+                    <i class="ri-restart-line"></i> 我也要測驗！
                 </button>
             </div>
         </div>
@@ -419,12 +461,25 @@
                     MBTI 人格測驗需要經過<strong>專業培訓的施測者</strong>及標準化量表才能獲得準確結果。<br>
                     如需專業人格分析，請尋求合格心理諮詢師協助。
                 </p>
-                <p class="text-xs opacity-75">
-                    本工具使用 Alpine.js + TailwindCSS 構建 | 設計風格參考 
-                    <a href="https://retrolyze.3mi.tw/" target="_blank" class="underline hover:text-amber-600">Retrolyze</a>
-                </p>
-                <p class="text-xs opacity-75 mt-2">
-                    © 2026 MBTI 過年人格測驗 | 僅供娛樂 | 非官方 MBTI 認證工具
+                
+                <!-- 聯絡資訊 -->
+                <div class="mt-8 mb-6">
+                    <p class="mb-3 text-base">有任何問題或建議嗎？歡迎與我聯繫！</p>
+                    <div class="flex items-center justify-center gap-4 text-sm">
+                        <a href="https://twitter.com/SammyLinTw" target="_blank" class="hover:text-amber-600 transition-colors flex items-center gap-1">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            @SammyLinTw
+                        </a>
+                        <span class="opacity-50">|</span>
+                        <a href="https://facebook.com/corn2277" target="_blank" class="hover:text-amber-600 transition-colors flex items-center gap-1">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            Sammy Lin
+                        </a>
+                    </div>
+                </div>
+                
+                <p class="text-xs opacity-75 mt-4">
+                    © 2026 MBTI 人格測驗 - 過年版 by Sammy Lin. All rights reserved.
                 </p>
             </div>
         </footer>
@@ -439,24 +494,34 @@
                 answers: Array(16).fill(null),
                 result: null,
                 animating: false,
+                showTutorial: false,
                 
                 init() {
-                    // 检查 URL 参数，如果有 result 就直接显示结果
+                    // 检查 URL 参数和路径
                     const urlParams = new URLSearchParams(window.location.search);
                     const resultType = urlParams.get('result');
                     
-                    if (resultType && this.mbtiTypes[resultType.toUpperCase()]) {
-                        const type = resultType.toUpperCase();
-                        const typeInfo = this.mbtiTypes[type];
-                        this.result = {
-                            type: type,
-                            title: typeInfo.title,
-                            titleEn: typeInfo.titleEn,
-                            description: typeInfo.description,
-                            image: `/images/${type.toLowerCase()}-share.png`
-                        };
-                        this.screen = 'result';
-                        this.updateMetaTags();
+                    // 也支持路径格式 /result/ESTJ
+                    const pathParts = window.location.pathname.split('/');
+                    const pathResult = pathParts[pathParts.length - 1];
+                    
+                    const typeToUse = resultType || pathResult;
+                    
+                    if (typeToUse && typeToUse.length === 4) {
+                        const type = typeToUse.toUpperCase();
+                        if (this.mbtiTypes[type]) {
+                            const typeInfo = this.mbtiTypes[type];
+                            // 直接设置，不要用 $nextTick
+                            this.result = {
+                                type: type,
+                                title: typeInfo.title,
+                                titleEn: typeInfo.titleEn,
+                                description: typeInfo.description,
+                                image: '/images/' + type.toLowerCase() + '-share.png'
+                            };
+                            this.screen = 'result';
+                            this.updateMetaTags();
+                        }
                     }
                 },
                 
@@ -660,6 +725,19 @@
 
                 startQuiz() {
                     this.screen = 'quiz';
+                    this.showTutorial = true;
+                    // 延遲一點點，等待畫面切換完成再 scroll
+                    setTimeout(() => {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 100);
+                },
+
+                closeTutorial() {
+                    this.showTutorial = false;
+                    // 關閉 tutorial 後，立即 scroll 到頂部
+                    setTimeout(() => {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }, 100);
                 },
 
                 startSwipe(e, index) {
