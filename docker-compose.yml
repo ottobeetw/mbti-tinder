@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  mbti-quiz:
+    build: .
+    container_name: mbti-cny-quiz
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    labels:
+      - "com.docker.compose.project=mbti-quiz"
+    networks:
+      - mbti-network
+
+networks:
+  mbti-network:
+    driver: bridge

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mbti-cny-quiz
+  namespace: 3mi
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mbti-cny-quiz
+  template:
+    metadata:
+      labels:
+        app: mbti-cny-quiz
+    spec:
+      containers:
+        - name: mbti-cny-quiz
+          image: mbti-cny-quiz-mbti-quiz:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mbti-cny-quiz
+  namespace: 3mi
+spec:
+  selector:
+    app: mbti-cny-quiz
+  ports:
+    - port: 80
+      targetPort: 80

@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="page-title">MBTI 人格測驗 - 過年版 | CNY MBTI Quiz</title>
-    
+    <link rel="icon" href="/favicon.svg">
+
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="MBTI 人格測驗 - 過年版" id="og-title">
     <meta property="og:description" content="測測你的過年人格！16 個情境問題，發現你是 16 種 MBTI 類型中的哪一種" id="og-description">
-    <meta property="og:image" content="https://mbti.3mi.tw/images/all-types-hero.png" id="og-image">
+    <meta property="og:image" content="https://cdn.3mi.tw/mbti/all-types-hero.png" id="og-image">
     <meta property="og:url" content="https://mbti.3mi.tw" id="og-url">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
@@ -19,30 +20,19 @@
     <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     
-    <!-- Amplitude Analytics -->
-    <script src="https://cdn.amplitude.com/libs/analytics-browser-2.11.3-min.js.gz"></script>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R28K52V7L6"></script>
     <script>
-        // Initialize Amplitude Analytics (client-side only)
-        if (typeof window !== 'undefined') {
-            window.amplitude.init('fc8073198febb9e954e8972acf70ee85', {
-                autocapture: {
-                    attribution: true,
-                    fileDownloads: true,
-                    formInteractions: true,
-                    pageViews: true,
-                    sessions: true,
-                    elementInteractions: true
-                }
-            });
-        }
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-R28K52V7L6');
     </script>
     
     <!-- Fonts -->
     <link rel="stylesheet" href="https://font.emtech.cc/css/NotoSansTC">
     <link rel="stylesheet" href="https://font.emtech.cc/css/jfOpenHuninn">
     
-    <!-- Remix Icon -->
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
     
     <style>
         body {
@@ -242,15 +232,26 @@
     </style>
 </head>
 <body class="min-h-screen py-8 px-4">
+    <!-- Header -->
+    <header class="bg-white border-b border-border sticky top-0 z-50 shadow-sm">
+        <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl flex items-center justify-center text-white font-bold">
+                    M
+                </div>
+                <span class="text-xl font-bold text-gray-800">MBTI 人格測驗</span>
+            </a>
+        </div>
+    </header>
     <div x-data="mbtiQuiz()" x-init="init()" class="max-w-3xl mx-auto">
         
         <!-- 開始畫面 -->
         <div x-show="screen === 'start'" class="text-center relative">
             <!-- CNY Decorations -->
-            <div class="cny-decoration" style="top: 10%; left: 5%;">🧧</div>
-            <div class="cny-decoration" style="top: 15%; right: 8%;">🏮</div>
-            <div class="cny-decoration" style="bottom: 20%; left: 10%;">🎆</div>
-            <div class="cny-decoration" style="bottom: 25%; right: 5%;">🎊</div>
+            <div class="cny-decoration" style="top: 10%; left: 5%;">過年</div>
+            <div class="cny-decoration" style="top: 15%; right: 8%;">紅燈籠</div>
+            <div class="cny-decoration" style="bottom: 20%; left: 10%;">煙火</div>
+            <div class="cny-decoration" style="bottom: 25%; right: 5%;">慶祝</div>
             
             <!-- Main Card -->
             <div class="start-card bg-white rounded-3xl shadow-2xl p-8 md:p-12 max-w-2xl mx-auto relative overflow-hidden">
@@ -259,9 +260,9 @@
                 
                 <!-- Floating emojis -->
                 <div class="mb-6 text-5xl">
-                    <span class="floating-emoji" style="animation-delay: 0s;">🧧</span>
-                    <span class="floating-emoji mx-4" style="animation-delay: 0.5s;">🏮</span>
-                    <span class="floating-emoji" style="animation-delay: 1s;">🎆</span>
+                    <span class="floating-emoji" style="animation-delay: 0s;">過年</span>
+                    <span class="floating-emoji mx-4" style="animation-delay: 0.5s;">紅燈籠</span>
+                    <span class="floating-emoji" style="animation-delay: 1s;">煙火</span>
                 </div>
                 
                 <!-- Title -->
@@ -272,7 +273,7 @@
                 <!-- Subtitle with golden highlight -->
                 <div class="mb-6">
                     <p class="text-2xl md:text-3xl font-bold mb-2" style="color: #ca8a04;">
-                        過年版 ✨
+                        過年版 
                     </p>
                     <p class="text-sm md:text-base text-gray-500">
                         CNY Personality Quiz
@@ -297,13 +298,13 @@
                 
                 <!-- CTA text -->
                 <p class="text-lg font-bold mb-6" style="color: #ca8a04;">
-                    🎊 測測你是哪一種？
+                    慶祝 測測你是哪一種？
                 </p>
                 
                 <!-- Start Button -->
                 <button @click="startQuiz()" 
                         class="start-btn btn-primary px-10 py-4 rounded-2xl text-xl md:text-2xl font-bold shadow-lg flex items-center gap-2 mx-auto">
-                    <i class="ri-play-circle-line"></i> 開始測驗
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 開始測驗
                 </button>
                 
                 <!-- Bottom hint -->
@@ -383,7 +384,7 @@
                     <button @click="swipeLeft()" 
                             class="action-btn left"
                             :disabled="animating">
-                        <i class="ri-arrow-left-line"></i>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                     </button>
                     <div class="option-label text-red-600">選擇左邊</div>
                 </div>
@@ -392,7 +393,7 @@
                     <button @click="swipeRight()" 
                             class="action-btn right"
                             :disabled="animating">
-                        <i class="ri-arrow-right-line"></i>
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                     </button>
                     <div class="option-label text-green-600">選擇右邊</div>
                 </div>
@@ -404,7 +405,7 @@
                         x-show="currentQuestion > 0 && !animating"
                         class="px-6 py-2 rounded-lg border-2 text-sm flex items-center gap-2 mx-auto" 
                         style="border-color: #ca8a04; color: #ca8a04;">
-                    <i class="ri-arrow-left-s-line"></i> 返回上一題
+                    <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> 返回上一題
                 </button>
             </div>
 
@@ -414,12 +415,12 @@
                  class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 px-4"
                  @click="closeTutorial()">
                 <div class="bg-white/95 rounded-3xl p-6 md:p-8 max-w-lg w-full shadow-2xl" @click.stop>
-                    <p class="text-lg font-bold mb-4 text-center" style="color: #ca8a04;">📱 操作方式</p>
+                    <p class="text-lg font-bold mb-4 text-center" style="color: #ca8a04;">操作方式 操作方式</p>
                     <img src="/images/swipe-tutorial.png" alt="滑動操作說明" class="mx-auto rounded-xl shadow-lg w-full mb-4">
                     <p class="text-sm text-gray-600 mb-6 text-center">向左或向右滑動卡片，或點擊下方按鈕來選擇答案</p>
                     <button @click="closeTutorial()" 
                             class="w-full btn-primary py-3 rounded-xl text-lg font-bold flex items-center justify-center gap-2">
-                        <i class="ri-checkbox-circle-line"></i> 知道了！開始測驗
+                        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> 知道了！開始測驗
                     </button>
                 </div>
             </div>
@@ -444,10 +445,10 @@
 
             <div class="flex flex-col gap-4">
                 <button @click="share()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg text-lg font-bold flex items-center justify-center gap-2">
-                    <i class="ri-share-line"></i> 分享結果
+                    <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg> 分享結果
                 </button>
                 <button @click="restart()" class="btn-primary px-8 py-3 rounded-lg text-lg font-bold flex items-center justify-center gap-2">
-                    <i class="ri-restart-line"></i> 我也要測驗！
+                    <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> 我也要測驗！
                 </button>
             </div>
         </div>
@@ -455,7 +456,7 @@
         <!-- Footer -->
         <footer class="mt-16 pt-8 pb-12 border-t border-gray-300 text-center text-sm text-gray-600">
             <div class="max-w-3xl mx-auto px-4">
-                <p class="mb-4 text-base font-bold" style="color: #ca8a04;">⚠️ 免責聲明</p>
+                <p class="mb-4 text-base font-bold" style="color: #ca8a04;">警告 免責聲明</p>
                 <p class="mb-4">
                     本測驗為<strong>娛樂性質</strong>，結果僅供參考。<br>
                     MBTI 人格測驗需要經過<strong>專業培訓的施測者</strong>及標準化量表才能獲得準確結果。<br>
